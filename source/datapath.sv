@@ -34,7 +34,7 @@ module datapath (
   ex_mem_if exmemif();
   mem_wb_if memwbif();
 
-  logic MemRead, jal, jalr, auipc, lui, halt, MemWrite, beq, bne, blt, bge, ALUSrc, RegWrite;
+  logic MemRead, jal, jalr, auipc, lui, halt, MemWrite, beq, bne, blt, bge, ALUSrc, RegWrite, atomic;
   logic [1:0] PCSrc, ForwardSel;
   logic [2:0] MemtoReg;
   logic ifid_en, ifid_flush, idex_en, idex_flush, exmem_en, exmem_flush;
@@ -45,7 +45,7 @@ module datapath (
   logic memwb_en, memwb_flush;
   register_file RF0 (CLK, nRST, rfif);
   alu ALU0 (aluif);
-  pipeline_control_unit CTRL0 (ifidif, exmemif, memwbif, MemRead, jal, jalr, auipc, lui, halt, MemWrite, beq, bne, blt, bge, ALUSrc, PCSrc, MemtoReg, RegWrite, taken, ALUOp, ForwardSel);
+  pipeline_control_unit CTRL0 (ifidif, exmemif, memwbif, MemRead, jal, jalr, auipc, lui, halt, MemWrite, beq, bne, blt, bge, ALUSrc, PCSrc, MemtoReg, RegWrite, taken, ALUOp, ForwardSel, atomic);
   hazard_unit HAZARD0 (dpif.ihit, dpif.dhit, dpif.halt, dpif.dmemWEN, dpif.dmemREN, taken, ifid_en, ifid_flush, idex_en, idex_flush, exmem_en, exmem_flush, dpif.imemREN, ifidif, idexif, exmemif, memwbif, dpif, nop, memwb_en, memwb_flush);
   forwarding_unit FORWARD0 (idexif, exmemif, memwbif, ForwardA, ForwardB);
   /*=============================
@@ -182,6 +182,7 @@ module datapath (
       idexif.wsel <= '0;
       idexif.rsel1 <='0;
       idexif.rsel2 <= '0;
+      idexif.atomic <= '0;
     end else if (idex_flush) begin
       idexif.RegWrite <= '0;
       idexif.MemRead <= '0;
@@ -205,6 +206,7 @@ module datapath (
       idexif.wsel <= '0;
       idexif.rsel1 <='0;
       idexif.rsel2 <= '0;
+      idexif.atomic <= '0;
     end
     else if (idex_en) begin
       idexif.RegWrite <= RegWrite;
@@ -229,6 +231,7 @@ module datapath (
       idexif.wsel <= ifidif.instruction[11:7];
       idexif.rsel1 <= ifidif.instruction[19:15];
       idexif.rsel2 <= ifidif.instruction[24:20];
+      idexif.atomic <= atomic;
     end
   end
 
@@ -281,6 +284,7 @@ module datapath (
       dpif.dmemstore <= '0;
       exmemif.imm <= '0;
       exmemif.wsel <= '0;
+      exmemif.atomic <= '0;
     end else if (exmem_flush) begin
       exmemif.RegWrite <= '0;
       exmemif.MemRead <= '0;
@@ -301,6 +305,7 @@ module datapath (
       dpif.dmemstore <= '0;
       exmemif.imm <= '0;
       exmemif.wsel <= '0;
+      exmemif.atomic <= '0;
     end
     else if (exmem_en) begin
       exmemif.RegWrite <= idexif.RegWrite;
@@ -319,9 +324,10 @@ module datapath (
       exmemif.imm_pc <= imm_pc;
       exmemif.zero <= aluif.zero;
       exmemif.aluOut <= aluif.outputPort;
-     dpif.dmemstore <= portB_temp;
+      dpif.dmemstore <= portB_temp;
       exmemif.imm <= idexif.imm;
       exmemif.wsel <= idexif.wsel;
+      exmemif.atomic <= idexif.atomic;
     end
   end
 
@@ -330,6 +336,7 @@ module datapath (
   =============================*/
   assign dpif.dmemaddr = exmemif.aluOut;
   assign dpif.dmemREN = exmemif.MemRead;
+  assign dpif.datomic = exmemif.atomic;
   always_comb begin
     casez(ForwardSel)
       2'b00: forward_data = exmemif.aluOut;
@@ -356,6 +363,7 @@ module datapath (
       memwbif.wsel <= '0;
       memwbif.dmemload <= '0;
       memwbif.taken <= '0;
+      memwbif.atomic <='0;
     end else if (memwb_flush) begin
       memwbif.RegWrite <= '0;
       memwbif.MemRead <= '0;
@@ -371,6 +379,7 @@ module datapath (
       memwbif.wsel <= '0;
       memwbif.dmemload <= '0;
       memwbif.taken <= '0;
+      memwbif.atomic <= '0;
     end
     else if (memwb_en) begin
       memwbif.RegWrite <= exmemif.RegWrite;
@@ -387,6 +396,7 @@ module datapath (
       memwbif.wsel <= exmemif.wsel;
       memwbif.dmemload <= dpif.dmemload;
       memwbif.taken <= taken;
+      memwbif.atomic <= exmemif.atomic;
     end
   end
 

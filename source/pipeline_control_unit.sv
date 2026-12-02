@@ -9,7 +9,8 @@ module pipeline_control_unit(
   output logic [2:0] MemtoReg, 
   output logic RegWrite, taken,
   output cpu_types_pkg::aluop_t ALUOp,
-  output logic [1:0] ForwardSel
+  output logic [1:0] ForwardSel,
+  output logic atomic
 );
   import cpu_types_pkg::*;
 
@@ -35,6 +36,7 @@ module pipeline_control_unit(
     ALUOp = ALU_ADD;
     auipc = '0;
     lui = '0;
+    atomic = '0;
     casez(opcode)
     //ALUSrc 1 for imm, 0 for register
       7'b1100111: begin //jalr
@@ -129,6 +131,12 @@ module pipeline_control_unit(
       7'b0000000: begin
       end
       7'b0101111: begin
+        ALUSrc = 1'b1;
+        ALUOp = ALU_ADD;
+        RegWrite = 1'b1;
+        atomic = 1'b1;
+        if (ifidif.instruction[31:27] == 5'b00010) MemRead = 1'b1;
+        if (ifidif.instruction[31:27] == 5'b00011) MemWrite = 1'b1;
       end
 
       default: begin
@@ -179,7 +187,7 @@ module pipeline_control_unit(
     MemtoReg = 3'b000;
     if (memwbif.auipc) MemtoReg = 3'b001;
     if (memwbif.jal || memwbif.jalr) MemtoReg = 3'b010;
-    if (memwbif.MemRead) MemtoReg = 3'b011;
+    if (memwbif.MemRead || memwbif.atomic) MemtoReg = 3'b011;
     if (memwbif.lui) MemtoReg = 3'b100;
   end
 endmodule

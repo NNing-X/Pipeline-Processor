@@ -38,7 +38,10 @@ logic pending_write, next_pending_write;
 logic snoop_seen, next_snoop_seen;
 word_t snoop_word0, next_snoop_word0;
 word_t snoop_word1, next_snoop_word1;
-
+logic link_valid, next_link_valid;
+word_t link_addr, next_link_addr;
+logic sc_fail;
+assign sc_fail = dpif.datomic && dpif.dmemWEN && !(link_valid && link_addr[31:2] == dpif.dmemaddr[31:2]);
 assign address_tag = dpif.dmemaddr[31:6];
 assign address_index = dpif.dmemaddr[5:3];
 assign block_offset = dpif.dmemaddr[2];
@@ -64,8 +67,8 @@ always_comb begin
     casez(state)
       IDLE: begin
         if (dpif.halt) next_state = FLUSH_CHECK;
-        else if ((dpif.dmemREN || dpif.dmemWEN) && !hit && cache[address_index].frame[cache[address_index].lru].valid && cache[address_index].frame[cache[address_index].lru].dirty) next_state = WB0;
-        else if ((dpif.dmemREN || dpif.dmemWEN) && (!hit || (dpif.dmemWEN && !cache[address_index].frame[hit_way].dirty))) next_state = READ0;
+        else if ((dpif.dmemREN || dpif.dmemWEN) && !sc_fail && !hit && cache[address_index].frame[cache[address_index].lru].valid && cache[address_index].frame[cache[address_index].lru].dirty) next_state = WB0;
+        else if ((dpif.dmemREN || dpif.dmemWEN) && !sc_fail && (!hit || (dpif.dmemWEN && !cache[address_index].frame[hit_way].dirty))) next_state = READ0;
       end
       WB0: begin
         if (!cache[req_addr[5:3]].frame[req_way].valid || !cache[req_addr[5:3]].frame[req_way].dirty) next_state = READ0;
@@ -131,9 +134,13 @@ always_comb begin
         ccif.daddr = '0;
         ccif.dstore = '0;
 
-        if ((dpif.dmemREN || dpif.dmemWEN) && hit && !dpif.halt && (!dpif.dmemWEN || cache[address_index].frame[hit_way].dirty)) begin
+        if (sc_fail && !dpif.halt) begin
           dpif.dhit = 1;
-          dpif.dmemload = cache[address_index].frame[hit_way].data[block_offset];
+          dpif.dmemload = 32'd1;
+        end
+        else if ((dpif.dmemREN || dpif.dmemWEN) && hit && !dpif.halt && (!dpif.dmemWEN || cache[address_index].frame[hit_way].dirty)) begin
+          dpif.dhit = 1;
+          dpif.dmemload = (dpif.datomic && dpif.dmemWEN) ? 32'd0 : cache[address_index].frame[hit_way].data[block_offset];
         end
       end
       WB0: begin
@@ -191,8 +198,11 @@ always_comb begin
   next_snoop_word1 = snoop_word1;
   next_flush_index = flush_index;
   next_flush_way = flush_way;
+  next_link_valid = link_valid;
+  next_link_addr = link_addr;
 
   if (ccif.ccwait) begin
+    if (ccif.ccinv && link_valid && ccif.ccsnoopaddr[31:3] == link_addr[31:3]) next_link_valid = 1'b0;
     if (!snoop_seen) begin
       next_snoop_seen = 1'b1;
       if (snoop_hit) begin
@@ -217,27 +227,34 @@ always_comb begin
 
     casez(state)
       IDLE: begin
-        if ((dpif.dmemREN || dpif.dmemWEN) && !hit && !dpif.halt) begin
+        if ((dpif.dmemREN || dpif.dmemWEN) && !hit && !dpif.halt && !sc_fail) begin
           next_req_addr = dpif.dmemaddr;
           next_req_way = cache[address_index].lru;
           next_pending_write = dpif.dmemWEN;
           next_miss_flag = 1'b1;
         end
-        else if ((dpif.dmemREN || dpif.dmemWEN) && hit && dpif.dmemWEN && !cache[address_index].frame[hit_way].dirty && !dpif.halt) begin
+        else if ((dpif.dmemREN || dpif.dmemWEN) && hit && dpif.dmemWEN && !cache[address_index].frame[hit_way].dirty && !dpif.halt && !sc_fail) begin
           next_req_addr = dpif.dmemaddr;
           next_req_way = hit_way;
           next_pending_write = 1'b1;
           next_miss_flag = 1'b1;
         end
-        else if ((dpif.dmemREN || dpif.dmemWEN) && hit && !dpif.halt) begin
+        else if ((dpif.dmemREN || dpif.dmemWEN) && hit && !dpif.halt && !sc_fail) begin
           next_cache[address_index].lru = !hit_way;
           if (dpif.dmemWEN) begin
             next_cache[address_index].frame[hit_way].dirty = 1'b1;
             next_cache[address_index].frame[hit_way].data[block_offset] = dpif.dmemstore;
           end
           next_miss_flag = 1'b0;
+          if (dpif.dhit) begin
+            if (dpif.datomic && dpif.dmemREN) begin
+              next_link_valid = 1'b1;
+              next_link_addr = dpif.dmemaddr;
+            end
+            else if (dpif.dmemWEN && (dpif.datomic || dpif.dmemaddr[31:2] == link_addr[31:2])) next_link_valid = 1'b0;
+          end
+          end
         end
-      end
       WB1: begin
         if (!ccif.dwait) begin
           next_cache[req_addr[5:3]].frame[req_way].valid = 1'b0;
@@ -308,6 +325,8 @@ always_ff @(posedge CLK or negedge nRST) begin
     snoop_seen <= '0;
     snoop_word0 <= '0;
     snoop_word1 <= '0;
+    link_valid <= '0;
+    link_addr <= '0;
   end else begin
     state <= next_state;
     miss_flag <= next_miss_flag;
@@ -322,6 +341,8 @@ always_ff @(posedge CLK or negedge nRST) begin
     snoop_seen <= next_snoop_seen;
     snoop_word0 <= next_snoop_word0;
     snoop_word1 <= next_snoop_word1;
+    link_valid <= next_link_valid;
+    link_addr <= next_link_addr;
     for(int i = 0; i < 8; i++) begin
       cache[i] <= next_cache[i];
     end

@@ -10,6 +10,7 @@ interface ex_mem_if;
   logic     RegWrite, MemRead, jal, jalr, auipc, lui, halt, beq, bne, blt, bge, zero;
   word_t    imm_pc, pcPlus4, aluOut, dmemstore, imm;
   regbits_t wsel;
+  logic atomic;
 endinterface
 
 `endif //EX_MEM_IF_VH

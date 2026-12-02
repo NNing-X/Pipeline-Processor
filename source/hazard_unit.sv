@@ -24,7 +24,7 @@ always_comb begin
     memwb_en = !data_wait;
     memwb_flush = '0;
     imemREN = halt ? 0:1;
-    if (idexif.MemRead && ((idexif.wsel == ifidif.instruction[19:15]) || (idexif.wsel == ifidif.instruction[24:20])))begin
+    if ((idexif.MemRead || idexif.atomic) && ((idexif.wsel == ifidif.instruction[19:15]) || (idexif.wsel == ifidif.instruction[24:20])))begin
       ifid_en = 1'b0;
       idex_flush = !data_wait;
       nop = 1'b1;

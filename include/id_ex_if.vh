@@ -11,6 +11,7 @@ interface id_ex_if;
   regbits_t wsel, rsel1, rsel2;
   aluop_t ALUOp;
   logic ALUSrc, RegWrite, MemRead, jal, jalr, auipc, lui, halt, MemWrite, beq, bne, blt, bge;
+  logic atomic;
 
 endinterface
 

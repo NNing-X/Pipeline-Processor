@@ -11,6 +11,7 @@ interface mem_wb_if;
   logic     MemRead, jal, jalr, auipc, lui, halt, RegWrite, taken;
   word_t aluOut, imm_pc, pcPlus4, dmemload, imm;
   regbits_t wsel;
+  logic atomic;
 endinterface
 
 `endif //MEM_WB_IF_VH
