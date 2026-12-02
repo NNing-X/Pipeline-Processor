@@ -342,3 +342,14 @@ processing file asmFiles/dual.llsc.asm (18 of 55)
  :04008100FC02021368
  :0400820009006513F9
 processing file asmFiles/dual.mergesort.asm (19 of 55)
+processing file asmFiles/s2i.asm (1 of 1)
+--- memsim.hex	2026-11-16 18:49:04.212874355 -0500
++++ memcpu.hex	2026-11-16 18:49:04.201874479 -0500
+@@ -11,6 +11,6 @@
+ :04008400063003132C
+ :040085000062A02352
+ :04008600FFFFFFFF7A
+-:040100000000002AD1
++:040100000000006398
+ :0401400000000001BA
+ :00000001FF
