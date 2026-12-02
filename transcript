@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ** Note: Multiple occurrences of ini variable ToggleWidthLimit are found, only first occurence will be considered.
 # ** Note: Multiple occurrences of ini variable ToggleWidthLimit are found, only first occurence will be considered.
 # ** Note: Multiple occurrences of ini variable ToggleWidthLimit are found, only first occurence will be considered.
@@ -7,6 +8,8 @@
 # vsim -coverage -suppress 12110 -c -do "run -all; exit;" "+define+USE_VIVADO" -L unisim -wlf system_tb.wlf work.system_tb glbl 
 # Start time: 15:31:44 on Dec 02,2026
 # ** Note: (vsim-8009) Loading existing optimized design _opt
+=======
+>>>>>>> c70f43b0afdb91bcb40e487f9adb7cf2ef79a2c2
 # //  Questa Sim-64
 # //  Version 2021.4 linux_x86_64 Oct 13 2021
 # //
@@ -21,6 +24,15 @@
 # //  is prohibited from disclosure under the Trade Secrets Act,
 # //  18 U.S.C. Section 1905.
 # //
+# ** Note: Multiple occurrences of ini variable ToggleWidthLimit are found, only first occurence will be considered.
+# ** Note: Multiple occurrences of ini variable ToggleWidthLimit are found, only first occurence will be considered.
+# ** Note: Multiple occurrences of ini variable ToggleWidthLimit are found, only first occurence will be considered.
+# ** Note: Multiple occurrences of ini variable ToggleWidthLimit are found, only first occurence will be considered.
+# ** Note: Multiple occurrences of ini variable ToggleWidthLimit are found, only first occurence will be considered.
+# ** Note: Multiple occurrences of ini variable ToggleWidthLimit are found, only first occurence will be considered.
+# vsim -coverage -suppress 12110 -do "view objects; do scripts/system.do; run -all;" -onfinish stop "+define+USE_VIVADO" -L unisim -wlf system_tb.wlf work.system_tb glbl 
+# Start time: 18:49:43 on Nov 16,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
 # Loading sv_std.std
 # Loading work.system_tb(fast)
 # Loading work.cpu_types_pkg(fast)
@@ -52,12 +64,239 @@
 # Loading work.bus_controller(fast)
 # Loading work.ram(fast)
 # Loading work.glbl(fast)
-# run -all
+# view objects
+# .main_pane.objects.interior.cs.body.tree
+#  do scripts/system.do
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/MemRead'.
+# Executing ONERROR command at macro ./scripts/system.do line 14
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/jal'.
+# Executing ONERROR command at macro ./scripts/system.do line 15
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/jalr'.
+# Executing ONERROR command at macro ./scripts/system.do line 16
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/auipc'.
+# Executing ONERROR command at macro ./scripts/system.do line 17
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/lui'.
+# Executing ONERROR command at macro ./scripts/system.do line 18
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/halt'.
+# Executing ONERROR command at macro ./scripts/system.do line 19
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/MemWrite'.
+# Executing ONERROR command at macro ./scripts/system.do line 20
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/beq'.
+# Executing ONERROR command at macro ./scripts/system.do line 21
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/bne'.
+# Executing ONERROR command at macro ./scripts/system.do line 22
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/blt'.
+# Executing ONERROR command at macro ./scripts/system.do line 23
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/bge'.
+# Executing ONERROR command at macro ./scripts/system.do line 24
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/ALUSrc'.
+# Executing ONERROR command at macro ./scripts/system.do line 25
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/PCSrc'.
+# Executing ONERROR command at macro ./scripts/system.do line 26
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/MemtoReg'.
+# Executing ONERROR command at macro ./scripts/system.do line 27
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/RegWrite'.
+# Executing ONERROR command at macro ./scripts/system.do line 28
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/ifid_en'.
+# Executing ONERROR command at macro ./scripts/system.do line 29
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/ifid_flush'.
+# Executing ONERROR command at macro ./scripts/system.do line 30
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/idex_en'.
+# Executing ONERROR command at macro ./scripts/system.do line 31
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/idex_flush'.
+# Executing ONERROR command at macro ./scripts/system.do line 32
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/exmem_en'.
+# Executing ONERROR command at macro ./scripts/system.do line 33
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/exmem_flush'.
+# Executing ONERROR command at macro ./scripts/system.do line 34
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/ALUOp'.
+# Executing ONERROR command at macro ./scripts/system.do line 35
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/pcPlus4'.
+# Executing ONERROR command at macro ./scripts/system.do line 36
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/imm_pc'.
+# Executing ONERROR command at macro ./scripts/system.do line 37
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/next_imemaddr'.
+# Executing ONERROR command at macro ./scripts/system.do line 38
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/wdat'.
+# Executing ONERROR command at macro ./scripts/system.do line 39
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/funct3'.
+# Executing ONERROR command at macro ./scripts/system.do line 40
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/funct7'.
+# Executing ONERROR command at macro ./scripts/system.do line 41
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/opcode'.
+# Executing ONERROR command at macro ./scripts/system.do line 42
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/imm'.
+# Executing ONERROR command at macro ./scripts/system.do line 43
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/state'.
+# Executing ONERROR command at macro ./scripts/system.do line 44
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/next_state'.
+# Executing ONERROR command at macro ./scripts/system.do line 45
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/portB_temp'.
+# Executing ONERROR command at macro ./scripts/system.do line 46
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/taken'.
+# Executing ONERROR command at macro ./scripts/system.do line 47
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/halt'.
+# Executing ONERROR command at macro ./scripts/system.do line 49
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/ihit'.
+# Executing ONERROR command at macro ./scripts/system.do line 50
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/imemREN'.
+# Executing ONERROR command at macro ./scripts/system.do line 51
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/imemload'.
+# Executing ONERROR command at macro ./scripts/system.do line 52
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/imemaddr'.
+# Executing ONERROR command at macro ./scripts/system.do line 53
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/dhit'.
+# Executing ONERROR command at macro ./scripts/system.do line 54
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/dmemREN'.
+# Executing ONERROR command at macro ./scripts/system.do line 55
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/dmemWEN'.
+# Executing ONERROR command at macro ./scripts/system.do line 56
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/flushed'.
+# Executing ONERROR command at macro ./scripts/system.do line 57
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/dmemload'.
+# Executing ONERROR command at macro ./scripts/system.do line 58
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/dmemstore'.
+# Executing ONERROR command at macro ./scripts/system.do line 59
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/dcif/dmemaddr'.
+# Executing ONERROR command at macro ./scripts/system.do line 60
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/rfif/WEN'.
+# Executing ONERROR command at macro ./scripts/system.do line 62
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/rfif/wsel'.
+# Executing ONERROR command at macro ./scripts/system.do line 63
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/rfif/rsel1'.
+# Executing ONERROR command at macro ./scripts/system.do line 64
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/rfif/rsel2'.
+# Executing ONERROR command at macro ./scripts/system.do line 65
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/rfif/wdat'.
+# Executing ONERROR command at macro ./scripts/system.do line 66
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/rfif/rdat1'.
+# Executing ONERROR command at macro ./scripts/system.do line 67
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/rfif/rdat2'.
+# Executing ONERROR command at macro ./scripts/system.do line 68
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/aluif/zero'.
+# Executing ONERROR command at macro ./scripts/system.do line 70
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/aluif/overflow'.
+# Executing ONERROR command at macro ./scripts/system.do line 71
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/aluif/negative'.
+# Executing ONERROR command at macro ./scripts/system.do line 72
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/aluif/op'.
+# Executing ONERROR command at macro ./scripts/system.do line 73
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/aluif/portA'.
+# Executing ONERROR command at macro ./scripts/system.do line 74
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/aluif/portB'.
+# Executing ONERROR command at macro ./scripts/system.do line 75
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/aluif/outputPort'.
+# Executing ONERROR command at macro ./scripts/system.do line 76
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/FORWARD0/ForwardA'.
+# Executing ONERROR command at macro ./scripts/system.do line 78
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/FORWARD0/ForwardB'.
+# Executing ONERROR command at macro ./scripts/system.do line 79
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/idexif/ALUSrc'.
+# Executing ONERROR command at macro ./scripts/system.do line 81
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/idexif/imm'.
+# Executing ONERROR command at macro ./scripts/system.do line 82
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/idexif/wsel'.
+# Executing ONERROR command at macro ./scripts/system.do line 83
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/idexif/rsel1'.
+# Executing ONERROR command at macro ./scripts/system.do line 84
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/idexif/rsel2'.
+# Executing ONERROR command at macro ./scripts/system.do line 85
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/idexif/halt'.
+# Executing ONERROR command at macro ./scripts/system.do line 86
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/exmemif/wsel'.
+# Executing ONERROR command at macro ./scripts/system.do line 88
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/exmemif/halt'.
+# Executing ONERROR command at macro ./scripts/system.do line 89
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/memwbif/halt'.
+# Executing ONERROR command at macro ./scripts/system.do line 91
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/ihit'.
+# Executing ONERROR command at macro ./scripts/system.do line 93
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/dhit'.
+# Executing ONERROR command at macro ./scripts/system.do line 94
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/halt'.
+# Executing ONERROR command at macro ./scripts/system.do line 95
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/MemWrite'.
+# Executing ONERROR command at macro ./scripts/system.do line 96
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/MemRead'.
+# Executing ONERROR command at macro ./scripts/system.do line 97
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/ifid_en'.
+# Executing ONERROR command at macro ./scripts/system.do line 98
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/ifid_flush'.
+# Executing ONERROR command at macro ./scripts/system.do line 99
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/idex_en'.
+# Executing ONERROR command at macro ./scripts/system.do line 100
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/idex_flush'.
+# Executing ONERROR command at macro ./scripts/system.do line 101
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/exmem_en'.
+# Executing ONERROR command at macro ./scripts/system.do line 102
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/exmem_flush'.
+# Executing ONERROR command at macro ./scripts/system.do line 103
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/imemREN'.
+# Executing ONERROR command at macro ./scripts/system.do line 104
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/DP/HAZARD0/nop'.
+# Executing ONERROR command at macro ./scripts/system.do line 105
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/CM/ICACHE/state'.
+# Executing ONERROR command at macro ./scripts/system.do line 117
+# ** UI-Msg (Warning): (vish-4014) No objects found matching '/system_tb/DUT/CPU/CM/DCACHE/state'.
+# Executing ONERROR command at macro ./scripts/system.do line 118
+#  run -all
 # 
 # Starting RTL Processor.
 # 
-# Halted at 278920 time and ran for       6972 cycles.
+# Halted at 4440 time and ran for        110 cycles.
 # Starting memory dump via debug port.
 # Finished memory dump via debug port.
+<<<<<<< HEAD
 # End time: 15:31:45 on Dec 02,2026, Elapsed time: 0:00:01
+=======
+# Break in Module test at testbench/system_tb.sv line 220
+# 
+add wave -position insertpoint  \
+sim:/system_tb/DUT/CPU/CM0/DCACHE/cache
+add wave -position insertpoint  \
+sim:/system_tb/DUT/CPU/CM1/DCACHE/cache
+restart
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading sv_std.std
+# Loading work.system_tb(fast)
+# Loading work.cpu_types_pkg(fast)
+# Loading work.system_if(fast__1)
+# Loading work.test(fast)
+# Loading work.system(fast)
+# Loading work.cpu_ram_if(fast__1)
+# Loading work.multicore(fast)
+# Loading work.datapath_cache_if(fast__1)
+# Loading work.caches_if(fast__1)
+# Loading work.cache_control_if(fast__1)
+# Loading work.datapath(fast)
+# Loading work.register_file_if(fast__1)
+# Loading work.alu_if(fast__1)
+# Loading work.if_id_if(fast__1)
+# Loading work.id_ex_if(fast__1)
+# Loading work.ex_mem_if(fast__1)
+# Loading work.mem_wb_if(fast__1)
+# Loading work.register_file(fast)
+# Loading work.alu(fast)
+# Loading work.pipeline_control_unit(fast)
+# Loading work.hazard_unit(fast)
+# Loading work.forwarding_unit(fast)
+# Loading work.datapath(fast__1)
+# Loading work.caches(fast)
+# Loading work.icache(fast)
+# Loading work.dcache(fast)
+# Loading work.memory_control(fast)
+# Loading work.bus_controller(fast)
+# Loading work.ram(fast)
+# Loading work.glbl(fast)
+run -all
+# 
+# Starting RTL Processor.
+# 
+# Halted at 4440 time and ran for        110 cycles.
+# Starting memory dump via debug port.
+# Finished memory dump via debug port.
+# Break in Module test at testbench/system_tb.sv line 220
+write format wave -window .main_pane.wave.interior.cs.body.pw.wf /home/ecegridfs/a/437mg143/ece437/processors/scripts/system.do
+# End time: 18:55:43 on Nov 16,2026, Elapsed time: 0:06:00
+>>>>>>> c70f43b0afdb91bcb40e487f9adb7cf2ef79a2c2
 # Errors: 0, Warnings: 0
