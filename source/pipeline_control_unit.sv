@@ -126,8 +126,13 @@ module pipeline_control_unit(
         RegWrite = 1'b1;
         lui = 1'b1;
       end
+      7'b0000000: begin
+      end
+      7'b0101111: begin
+      end
+
       default: begin
-        halt = '0;
+        halt = 1'b1;
         beq = '0;
         bne = '0;
         blt = '0;

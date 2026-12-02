@@ -95,7 +95,7 @@ module datapath (
     else if (ifid_en) begin
       ifidif.pcPlus4 <= pcPlus4;
       ifidif.pc <= dpif.imemaddr;
-      ifidif.instruction <= dpif.imemload;
+      ifidif.instruction <= (dpif.imemload == '0) ? 32'hFFFFFFFF : dpif.imemload;
     end
   end
 
