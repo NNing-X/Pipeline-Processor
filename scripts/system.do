@@ -30,10 +30,13 @@ add wave -noupdate /system_tb/DUT/CPU/cif0/dload
 add wave -noupdate /system_tb/DUT/CPU/cif0/dstore
 add wave -noupdate /system_tb/DUT/CPU/cif0/iaddr
 add wave -noupdate /system_tb/DUT/CPU/cif0/daddr
-add wave -noupdate -expand -subitemconfig {{/system_tb/DUT/CPU/CM0/DCACHE/cache[0]} -expand {/system_tb/DUT/CPU/CM0/DCACHE/cache[0].frame} -expand {/system_tb/DUT/CPU/CM0/DCACHE/cache[0].frame[1]} -expand {/system_tb/DUT/CPU/CM0/DCACHE/cache[0].frame[0]} -expand} /system_tb/DUT/CPU/CM0/DCACHE/cache
+add wave -noupdate -expand -subitemconfig {{/system_tb/DUT/CPU/CM0/DCACHE/cache[0]} -expand {/system_tb/DUT/CPU/CM0/DCACHE/cache[0].frame} -expand} /system_tb/DUT/CPU/CM0/DCACHE/cache
 add wave -noupdate -expand /system_tb/DUT/CPU/CM1/DCACHE/cache
+add wave -noupdate /system_tb/DUT/CPU/CM1/DCACHE/sc_fail
+add wave -noupdate /system_tb/DUT/CPU/CM1/DCACHE/link_addr
+add wave -noupdate /system_tb/DUT/CPU/CM1/DCACHE/link_valid
 TreeUpdate [SetDefaultTree]
-WaveRestoreCursors {{Cursor 1} {2356674 ps} 0}
+WaveRestoreCursors {{Cursor 1} {5354078 ps} 0}
 quietly wave cursor active 1
 configure wave -namecolwidth 150
 configure wave -valuecolwidth 207
@@ -49,4 +52,4 @@ configure wave -griddelta 40
 configure wave -timeline 0
 configure wave -timelineunits ns
 update
-WaveRestoreZoom {0 ps} {6478934 ps}
+WaveRestoreZoom {108197950 ps} {114676884 ps}

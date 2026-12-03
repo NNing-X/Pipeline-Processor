@@ -431,3 +431,233 @@ processing file asmFiles/paltest6.asm (6 of 6)
 -:040183000000007206
 +:04018300000000FE7A
  :00000001FF
+processing file asmFiles/paltest1.asm (1 of 6)
+processing file asmFiles/paltest2.asm (2 of 6)
+processing file asmFiles/paltest3.asm (3 of 6)
+processing file asmFiles/paltest4.asm (4 of 6)
+processing file asmFiles/paltest5.asm (5 of 6)
+processing file asmFiles/paltest6.asm (6 of 6)
+--- memsim.hex	2026-12-02 18:57:05.811758278 -0500
++++ memcpu.hex	2026-12-02 18:57:05.806758334 -0500
+@@ -20,7 +20,7 @@
+ :0400CF00FFFFFFFF31
+ :0401000000000200F9
+ :04018000000001007A
+-:040181000000005921
++:04018100000000FF7B
+ :040182000000010078
+-:040183000000007206
++:04018300000000FE7A
+ :00000001FF
+processing file asmFiles/paltest1.asm (1 of 6)
+processing file asmFiles/paltest2.asm (2 of 6)
+processing file asmFiles/paltest3.asm (3 of 6)
+processing file asmFiles/paltest4.asm (4 of 6)
+processing file asmFiles/paltest5.asm (5 of 6)
+processing file asmFiles/paltest6.asm (6 of 6)
+processing file asmFiles/aluop_and_alubranch.asm (1 of 62)
+--- memsim.hex	2026-12-02 18:57:37.666401642 -0500
++++ memcpu.hex	2026-12-02 18:57:54.430213959 -0500
+@@ -1,20 +1,10 @@
+-:0400000060000A137F
+-:040001002FC0006F9D
+-:0400800060800A137F
+-:040081000FC0006F3D
+-:0400C00040000413E5
+-:0400C1001000049394
+-:0400C200000009131E
+-:0400C300100422AF54
+-:0400C4000012831390
+-:0400C500186423AFE9
+-:0400C600FE039AE3B8
+-:0400C7000019091300
+-:0400C800FFF484932A
+-:0400C900FE0494E3BA
+-:0400CA00012A2023C4
+-:0400CB00FFFFFFFF35
+-:0401000000000200F9
+-:04018000000001007A
+-:040182000000010078
++:04000000000642179D
++:0400010003228293C1
++:0400020003228293C0
++:0400030003228293BF
++:0400040003228293BE
++:0400050003228293BD
++:0400060003228293BC
++:0400070003228293BB
++:04000800FFFFFFFFF8
+ :00000001FF
+processing file asmFiles/associativity.asm (2 of 62)
+--- memsim.hex	2026-12-02 18:57:37.666401642 -0500
++++ memcpu.hex	2026-12-02 18:57:56.414191747 -0500
+@@ -1,20 +1,31 @@
+-:0400000060000A137F
+-:040001002FC0006F9D
+-:0400800060800A137F
+-:040081000FC0006F3D
+-:0400C00040000413E5
+-:0400C1001000049394
+-:0400C200000009131E
+-:0400C300100422AF54
+-:0400C4000012831390
+-:0400C500186423AFE9
+-:0400C600FE039AE3B8
+-:0400C7000019091300
+-:0400C800FFF484932A
+-:0400C900FE0494E3BA
+-:0400CA00012A2023C4
+-:0400CB00FFFFFFFF35
+-:0401000000000200F9
+-:04018000000001007A
+-:040182000000010078
++:040000004000029327
++:0400010044000313A1
++:04000200480003931C
++:0400030011100513C0
++:04000400222005931E
++:04000500333006137B
++:0400060000A2A02391
++:0400070000B32023FF
++:040008000002A683C9
++:0400090000032703C6
++:04000A000002A783C6
++:04000B0000C3A0236B
++:04000C000002A80343
++:04000D000003288341
++:04000E000003A9033F
++:04000F0051000A137F
++:0400100000DA2023CF
++:0400110000EA2223BC
++:04001200010A242398
++:04001300011A262385
++:04001400012A282372
++:04001500FFFFFFFFEB
++:0401000000000111E9
++:0401100000000222C7
++:0401200000000333A5
++:0401440000000111A5
++:040145000000022292
++:0401460000000111A3
++:040147000000022290
++:04014800000003337D
+ :00000001FF
+processing file asmFiles/beq_notTaken.asm (3 of 62)
+--- memsim.hex	2026-12-02 18:57:37.666401642 -0500
++++ memcpu.hex	2026-12-02 18:57:58.278170878 -0500
+@@ -1,20 +1,10 @@
+-:0400000060000A137F
+-:040001002FC0006F9D
+-:0400800060800A137F
+-:040081000FC0006F3D
+-:0400C00040000413E5
+-:0400C1001000049394
+-:0400C200000009131E
+-:0400C300100422AF54
+-:0400C4000012831390
+-:0400C500186423AFE9
+-:0400C600FE039AE3B8
+-:0400C7000019091300
+-:0400C800FFF484932A
+-:0400C900FE0494E3BA
+-:0400CA00012A2023C4
+-:0400CB00FFFFFFFF35
+-:0401000000000200F9
+-:04018000000001007A
+-:040182000000010078
++:0400000000000001FB
++:0400010000100213D6
++:040002000000029365
++:040003000050202366
++:0400040000418863CC
++:040005000010029352
++:040006000050202363
++:04000700FFFFFFFFF9
++:04000800FFFFFFFFF8
+ :00000001FF
+processing file asmFiles/beq_taken.asm (4 of 62)
+--- memsim.hex	2026-12-02 18:57:37.666401642 -0500
++++ memcpu.hex	2026-12-02 18:58:00.198149382 -0500
+@@ -1,20 +1,10 @@
+-:0400000060000A137F
+-:040001002FC0006F9D
+-:0400800060800A137F
+-:040081000FC0006F3D
+-:0400C00040000413E5
+-:0400C1001000049394
+-:0400C200000009131E
+-:0400C300100422AF54
+-:0400C4000012831390
+-:0400C500186423AFE9
+-:0400C600FE039AE3B8
+-:0400C7000019091300
+-:0400C800FFF484932A
+-:0400C900FE0494E3BA
+-:0400CA00012A2023C4
+-:0400CB00FFFFFFFF35
+-:0401000000000200F9
+-:04018000000001007A
+-:040182000000010078
++:0400000000000001FB
++:0400010000300213B6
++:040002000000029365
++:040003000050202366
++:0400040000418463D0
++:04000500FFFFFFFFFB
++:040006000010029351
++:040007000050202362
++:04000800FFFFFFFFF8
+ :00000001FF
+processing file asmFiles/bge_notTaken.asm (5 of 62)
+processing file asmFiles/example.asm (1 of 1)
+processing file asmFiles/dual.llsc.asm (1 of 2)
+processing file asmFiles/dual.mergesort.asm (2 of 2)
+processing file asmFiles/test.coherence1.asm (1 of 2)
+processing file asmFiles/test.coherence2.asm (2 of 2)
+processing file asmFiles/palgorithm.asm (1 of 1)
+processing file asmFiles/palgorithm.asm (1 of 1)
+processing file asmFiles/test.coherence1.asm (1 of 2)
+processing file asmFiles/test.coherence2.asm (2 of 2)
+processing file asmFiles/dual.llsc.asm (1 of 2)
+processing file asmFiles/dual.mergesort.asm (2 of 2)
+processing file asmFiles/example.asm (1 of 1)
+processing file asmFiles/paltest1.asm (1 of 6)
+processing file asmFiles/paltest2.asm (2 of 6)
+processing file asmFiles/paltest3.asm (3 of 6)
+processing file asmFiles/paltest4.asm (4 of 6)
+processing file asmFiles/paltest5.asm (5 of 6)
+processing file asmFiles/paltest6.asm (6 of 6)
+processing file asmFiles/palgorithm.asm (1 of 1)
+processing file asmFiles/aluop_and_alubranch.asm (1 of 62)
+processing file asmFiles/associativity.asm (2 of 62)
+processing file asmFiles/beq_notTaken.asm (3 of 62)
+processing file asmFiles/beq_taken.asm (4 of 62)
+processing file asmFiles/bge_notTaken.asm (5 of 62)
+processing file asmFiles/bge_taken.asm (6 of 62)
+processing file asmFiles/bgeu_notTaken.asm (7 of 62)
+processing file asmFiles/bgeu_taken.asm (8 of 62)
+processing file asmFiles/blt_notTaken.asm (9 of 62)
+processing file asmFiles/blt_taken.asm (10 of 62)
+processing file asmFiles/bltu_notTaken.asm (11 of 62)
+processing file asmFiles/bltu.taken.asm (12 of 62)
+processing file asmFiles/bne_notTaken.asm (13 of 62)
+processing file asmFiles/bne_taken.asm (14 of 62)
+processing file asmFiles/branch_hazard2.asm (15 of 62)
+processing file asmFiles/branch_hazard.asm (16 of 62)
+processing file asmFiles/count_days.asm (17 of 62)
+processing file asmFiles/dual.llsc.asm (18 of 62)
+--- memsim.hex	2026-12-02 19:02:01.175451265 -0500
++++ memcpu.hex	2026-12-02 19:02:01.171451310 -0500
+@@ -17,6 +17,8 @@
+ :04001000FFFFFFFFF0
+ :0400200000000002DA
+ :0400220000000001D9
++:0400240000000002D6
++:0400260000000001D5
+ :040080000000223723
+ :04008100FC02021368
+ :0400820009006513F9
+processing file asmFiles/dual.mergesort.asm (19 of 62)
+processing file asmFiles/example.asm (1 of 1)
+processing file asmFiles/palgorithm.asm (1 of 1)
+processing file asmFiles/example.asm (1 of 1)

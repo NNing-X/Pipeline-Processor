@@ -41,7 +41,7 @@ word_t snoop_word1, next_snoop_word1;
 logic link_valid, next_link_valid;
 word_t link_addr, next_link_addr;
 logic sc_fail;
-assign sc_fail = dpif.datomic && dpif.dmemWEN && !(link_valid && link_addr[31:2] == dpif.dmemaddr[31:2]);
+assign sc_fail = dpif.datomic && dpif.dmemWEN && !(link_valid && link_addr[31:3] == dpif.dmemaddr[31:3]);
 assign address_tag = dpif.dmemaddr[31:6];
 assign address_index = dpif.dmemaddr[5:3];
 assign block_offset = dpif.dmemaddr[2];
@@ -251,7 +251,7 @@ always_comb begin
               next_link_valid = 1'b1;
               next_link_addr = dpif.dmemaddr;
             end
-            else if (dpif.dmemWEN && (dpif.datomic || dpif.dmemaddr[31:2] == link_addr[31:2])) next_link_valid = 1'b0;
+            else if (dpif.dmemWEN && (dpif.datomic || dpif.dmemaddr[31:3] == link_addr[31:3])) next_link_valid = 1'b0;
           end
           end
         end
