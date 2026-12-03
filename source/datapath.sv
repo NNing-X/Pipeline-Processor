@@ -322,7 +322,7 @@ module datapath (
       exmemif.bge <= idexif.bge;
       exmemif.pcPlus4 <= idexif.pcPlus4;
       exmemif.imm_pc <= imm_pc;
-      exmemif.zero <= aluif.zero;
+      exmemif.zero <= (aluif.portA == portB_temp);
       exmemif.aluOut <= aluif.outputPort;
       dpif.dmemstore <= portB_temp;
       exmemif.imm <= idexif.imm;
