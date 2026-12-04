@@ -1,0 +1,45 @@
+Execution Data Sweep Report File 2026_12_03_06_27_PM
+Single-core mode enabled.
+Using assembly file: asmFiles/mergesort.asm
+
+________________________________________________________________________________________________________________________
+LAT = 0
+
+CLK Cycles:
+# Halted at 431680 time and ran for      10791 cycles.
+
+Timing Summary:
+  - Clock: MAIN            | Target:  200.00 MHz | Fmax:  155.45 MHz
+  - Clock: CPUCLK          | Target:  100.00 MHz | Fmax:   60.46 MHz
+
+________________________________________________________________________________________________________________________
+LAT = 2
+
+CLK Cycles:
+# Halted at 460600 time and ran for      11514 cycles.
+
+Timing Summary:
+  - Clock: MAIN            | Target:  200.00 MHz | Fmax:  144.91 MHz
+  - Clock: CPUCLK          | Target:  100.00 MHz | Fmax:   61.62 MHz
+
+________________________________________________________________________________________________________________________
+LAT = 6
+
+CLK Cycles:
+# Halted at 517440 time and ran for      12935 cycles.
+
+Timing Summary:
+  - Clock: MAIN            | Target:  200.00 MHz | Fmax:  144.91 MHz
+  - Clock: CPUCLK          | Target:  100.00 MHz | Fmax:   61.62 MHz
+(copied from LAT=2)
+
+________________________________________________________________________________________________________________________
+LAT = 10
+
+CLK Cycles:
+# Halted at 576880 time and ran for      14421 cycles.
+
+Timing Summary:
+  - Clock: MAIN            | Target:  200.00 MHz | Fmax:  144.91 MHz
+  - Clock: CPUCLK          | Target:  100.00 MHz | Fmax:   61.62 MHz
+(copied from LAT=2)
